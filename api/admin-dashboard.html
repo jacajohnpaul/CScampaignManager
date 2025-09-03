@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+           <img src="DIPH.png" alt="">
+                <!-- <h2>DIPH Campaign Manager</h2> -->
+            </div>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search..." class="search-input">
+                    <button onclick="searchCampaigns()" class="search-btn">🔍</button>
+                </div>
+                <div class="logout">
+                <a href="./CSCampaignManager/Credentials.html">Logins</a> 
+            </div>
+                <div class="logout">
+                <a href="admin-dashboard.html">Campaigns</a> 
+            </div>  
+                 <div class="logout">
+                <a href="login.html">Logout</a> 
+            </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Campaign List View -->
+             <button onclick="showCreateForm()" class="btn btn-primary">ADD CAMPAIGN</button>
+            <div id="campaignList" class="campaign-list">
+                <h2 class="page-title">CS MASTERLIST FOR ALL CLIENTS</h2>
+                <div id="campaignsContainer" class="campaigns-container">
+                    <!-- Campaigns will be populated here -->
+                </div>
+            </div>
+
+            <!-- Create/Edit Form -->
+            <div id="campaignForm" class="form-container hidden">
+                <h2 id="formTitle" class="form-title">Create new Campaign</h2>
+                <form id="campaignFormElement" class="campaign-form">
+                    <input type="hidden" id="campaignId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="campaignName">Campaign Name</label>
+                            <input type="text" id="campaignName" name="campaignName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="companyName">Company Name</label>
+                            <input type="text" id="companyName" name="companyName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="platform">Platform</label>
+                            <input type="text" id="platform" name="platform" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorSlug">Vendor ID/Slug</label>
+                            <input type="text" id="vendorSlug" name="vendorSlug" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" name="category" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tfn">TFN</label>
+                            <input type="text" id="tfn" name="tfn" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Do you offer reshipment?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="reshipment" value="yes">
+                                    <span class="radio-custom"></span>
+                                    Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="reshipment" value="no">
+                                    <span class="radio-custom"></span>
+                                    No
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fulfillment">Fulfillment</label>
+                            <textarea id="fulfillment" name="fulfillment" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="websiteLinks">Website Links List</label>
+                            <textarea id="websiteLinks" name="websiteLinks" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="emailWorkmail">Email/Workmail</label>
+                            
+                           <textarea type="textarea" id="emailWorkmail" name="emailWorkmail"  required >
+                           </textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="notes">SOP</label>
+                            <textarea id="notes" name="notes" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="cancelForm()" class="btn btn-secondary">CANCEL</button>
+                        <button type="submit" class="btn btn-submit">SUBMIT</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this campaign? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.backend.js"></script>
+    
+</body>
+</html>
